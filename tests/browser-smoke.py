@@ -7,14 +7,24 @@ import os,re
 ROOT=Path(__file__).resolve().parents[1]
 mock='''
 const testStorage = new Map();
+const realFetch=window.fetch.bind(window);
+window.fetch=async (input,opts={})=>{
+  const path=String(input);
+  if(!path.startsWith('https://test.supabase.co/rest/v1/rpc/'))return realFetch(input,opts);
+  const token=new Headers(opts.headers).get('Authorization')||'';
+  if(!token.startsWith('Bearer test-token:'))return new Response(JSON.stringify({code:'42501',message:'Missing test token'}),{status:401});
+  const email=token.slice('Bearer test-token:'.length);
+  const result=await window.mockRpc(path.split('/').pop(),JSON.parse(opts.body||'{}'),email);
+  return new Response(JSON.stringify(result.error||result.data),{status:result.error?403:200,headers:{'Content-Type':'application/json'}});
+};
 const createClient=()=>({auth:{
   async getSession(){return {data:{session:testStorage.get('session')||null}}},
   onAuthStateChange(cb){window.__auth=cb;return {data:{subscription:{unsubscribe(){}}}}},
-  async signInWithPassword({email,password}){if(password!=='teste-123456'){return {error:{message:'bad'}}}; const session={user:{email,id:email}};testStorage.set('session',session);return{data:{session}}},
+  async signInWithPassword({email,password}){if(password!=='teste-123456'){return {error:{message:'bad'}}}; const session={user:{email,id:email},access_token:'test-token:'+email};testStorage.set('session',session);return{data:{session}}},
   async signOut(){testStorage.delete('session');window.__auth?.('SIGNED_OUT',null);return{error:null}}
 },async rpc(name,args){return window.mockRpc(name,args||{},testStorage.get('session')?.user?.email)}});
 '''
-main=(ROOT/'src/main.js').read_text().replace("import { createClient } from '@supabase/supabase-js';",mock).replace("import { makeSync, snapshot } from './sync.js';",(ROOT/'src/sync.js').read_text().replace('export ','')).replace('import.meta.env.VITE_SUPABASE_URL',"'https://test.supabase.co'").replace('import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY',"'sb_publishable_test'").replace("storage:window.sessionStorage","storage:null").replace("const asset=new URL('./assets/workshop.js',document.baseURI).href;",'').replace('await import(/* @vite-ignore */ asset);','')
+main=(ROOT/'src/main.js').read_text().replace("import { createClient } from '@supabase/supabase-js';",mock).replace("import { makeSync, snapshot } from './sync.js';",(ROOT/'src/sync.js').read_text().replace('export ','')).replace('import.meta.env.VITE_SUPABASE_URL',"'https://test.supabase.co'").replace('import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY',"'sb_publishable_test'").replace("storage:window.sessionStorage","storage:null").replace("const asset=new URL('./assets/workshop.js',document.baseURI).href;",'').replace("await withDeadline(import(/* @vite-ignore */ asset),'Tempo limite ao carregar a interface.');",'')
 main=main.replace('notify:setCloud});','notify:setCloud,uuid:()=>`test-${Math.random()}`});')
 state={k:[] for k in ['orcamentos','produtos','lancamentos','fechamentos','despesasFixas']};revision=0
 
