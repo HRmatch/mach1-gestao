@@ -1,0 +1,2000 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap');
+
+*, ::before, ::after{
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop{
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+/*
+! tailwindcss v3.4.18 | MIT License | https://tailwindcss.com
+*/
+
+/*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  /* 1 */
+  border-width: 0;
+  /* 2 */
+  border-style: solid;
+  /* 2 */
+  border-color: #e5e7eb;
+  /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5;
+  /* 1 */
+  -webkit-text-size-adjust: 100%;
+  /* 2 */
+  -moz-tab-size: 4;
+  /* 3 */
+  -o-tab-size: 4;
+     tab-size: 4;
+  /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* 4 */
+  font-feature-settings: normal;
+  /* 5 */
+  font-variation-settings: normal;
+  /* 6 */
+  -webkit-tap-highlight-color: transparent;
+  /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0;
+  /* 1 */
+  line-height: inherit;
+  /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0;
+  /* 1 */
+  color: inherit;
+  /* 2 */
+  border-top-width: 1px;
+  /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+          text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* 1 */
+  font-feature-settings: normal;
+  /* 2 */
+  font-variation-settings: normal;
+  /* 3 */
+  font-size: 1em;
+  /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0;
+  /* 1 */
+  border-color: inherit;
+  /* 2 */
+  border-collapse: collapse;
+  /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit;
+  /* 1 */
+  font-feature-settings: inherit;
+  /* 1 */
+  font-variation-settings: inherit;
+  /* 1 */
+  font-size: 100%;
+  /* 1 */
+  font-weight: inherit;
+  /* 1 */
+  line-height: inherit;
+  /* 1 */
+  letter-spacing: inherit;
+  /* 1 */
+  color: inherit;
+  /* 1 */
+  margin: 0;
+  /* 2 */
+  padding: 0;
+  /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button;
+  /* 1 */
+  background-color: transparent;
+  /* 2 */
+  background-image: none;
+  /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield;
+  /* 1 */
+  outline-offset: -2px;
+  /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button;
+  /* 1 */
+  font: inherit;
+  /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::-moz-placeholder, textarea::-moz-placeholder {
+  opacity: 1;
+  /* 1 */
+  color: #9ca3af;
+  /* 2 */
+}
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1;
+  /* 1 */
+  color: #9ca3af;
+  /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  /* 1 */
+  vertical-align: middle;
+  /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+
+.collapse{
+  visibility: collapse;
+}
+
+.fixed{
+  position: fixed;
+}
+
+.absolute{
+  position: absolute;
+}
+
+.relative{
+  position: relative;
+}
+
+.sticky{
+  position: sticky;
+}
+
+.inset-0{
+  inset: 0px;
+}
+
+.-right-1\.5{
+  right: -0.375rem;
+}
+
+.-top-1\.5{
+  top: -0.375rem;
+}
+
+.bottom-5{
+  bottom: 1.25rem;
+}
+
+.left-1\/2{
+  left: 50%;
+}
+
+.left-3{
+  left: 0.75rem;
+}
+
+.top-1\/2{
+  top: 50%;
+}
+
+.top-\[2px\]{
+  top: 2px;
+}
+
+.z-30{
+  z-index: 30;
+}
+
+.z-50{
+  z-index: 50;
+}
+
+.z-\[70\]{
+  z-index: 70;
+}
+
+.z-\[80\]{
+  z-index: 80;
+}
+
+.col-span-12{
+  grid-column: span 12 / span 12;
+}
+
+.col-span-3{
+  grid-column: span 3 / span 3;
+}
+
+.col-span-4{
+  grid-column: span 4 / span 4;
+}
+
+.col-span-5{
+  grid-column: span 5 / span 5;
+}
+
+.mx-auto{
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mb-1{
+  margin-bottom: 0.25rem;
+}
+
+.mb-1\.5{
+  margin-bottom: 0.375rem;
+}
+
+.mb-2{
+  margin-bottom: 0.5rem;
+}
+
+.mb-2\.5{
+  margin-bottom: 0.625rem;
+}
+
+.mb-3{
+  margin-bottom: 0.75rem;
+}
+
+.ml-1{
+  margin-left: 0.25rem;
+}
+
+.ml-auto{
+  margin-left: auto;
+}
+
+.mr-2{
+  margin-right: 0.5rem;
+}
+
+.mr-auto{
+  margin-right: auto;
+}
+
+.mt-0\.5{
+  margin-top: 0.125rem;
+}
+
+.mt-1{
+  margin-top: 0.25rem;
+}
+
+.mt-1\.5{
+  margin-top: 0.375rem;
+}
+
+.mt-10{
+  margin-top: 2.5rem;
+}
+
+.mt-2{
+  margin-top: 0.5rem;
+}
+
+.mt-2\.5{
+  margin-top: 0.625rem;
+}
+
+.mt-3{
+  margin-top: 0.75rem;
+}
+
+.mt-4{
+  margin-top: 1rem;
+}
+
+.mt-5{
+  margin-top: 1.25rem;
+}
+
+.mt-6{
+  margin-top: 1.5rem;
+}
+
+.mt-8{
+  margin-top: 2rem;
+}
+
+.block{
+  display: block;
+}
+
+.flex{
+  display: flex;
+}
+
+.inline-flex{
+  display: inline-flex;
+}
+
+.table{
+  display: table;
+}
+
+.grid{
+  display: grid;
+}
+
+.hidden{
+  display: none;
+}
+
+.h-10{
+  height: 2.5rem;
+}
+
+.h-11{
+  height: 2.75rem;
+}
+
+.h-14{
+  height: 3.5rem;
+}
+
+.h-5{
+  height: 1.25rem;
+}
+
+.h-6{
+  height: 1.5rem;
+}
+
+.h-8{
+  height: 2rem;
+}
+
+.h-9{
+  height: 2.25rem;
+}
+
+.h-\[240px\]{
+  height: 240px;
+}
+
+.h-\[280px\]{
+  height: 280px;
+}
+
+.h-\[7px\]{
+  height: 7px;
+}
+
+.max-h-48{
+  max-height: 12rem;
+}
+
+.min-h-\[48px\]{
+  min-height: 48px;
+}
+
+.min-h-screen{
+  min-height: 100vh;
+}
+
+.w-10{
+  width: 2.5rem;
+}
+
+.w-11{
+  width: 2.75rem;
+}
+
+.w-14{
+  width: 3.5rem;
+}
+
+.w-5{
+  width: 1.25rem;
+}
+
+.w-8{
+  width: 2rem;
+}
+
+.w-9{
+  width: 2.25rem;
+}
+
+.w-\[120px\]{
+  width: 120px;
+}
+
+.w-full{
+  width: 100%;
+}
+
+.min-w-0{
+  min-width: 0px;
+}
+
+.min-w-\[20px\]{
+  min-width: 20px;
+}
+
+.max-w-2xl{
+  max-width: 42rem;
+}
+
+.max-w-\[1280px\]{
+  max-width: 1280px;
+}
+
+.max-w-lg{
+  max-width: 32rem;
+}
+
+.max-w-md{
+  max-width: 28rem;
+}
+
+.flex-1{
+  flex: 1 1 0%;
+}
+
+.shrink-0{
+  flex-shrink: 0;
+}
+
+.-translate-x-1\/2{
+  --tw-translate-x: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.-translate-y-1\/2{
+  --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.transform{
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.grid-cols-1{
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.grid-cols-12{
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.grid-cols-2{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-cols-3{
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-cols-4{
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.flex-col{
+  flex-direction: column;
+}
+
+.flex-wrap{
+  flex-wrap: wrap;
+}
+
+.items-start{
+  align-items: flex-start;
+}
+
+.items-end{
+  align-items: flex-end;
+}
+
+.items-center{
+  align-items: center;
+}
+
+.items-stretch{
+  align-items: stretch;
+}
+
+.justify-end{
+  justify-content: flex-end;
+}
+
+.justify-center{
+  justify-content: center;
+}
+
+.justify-between{
+  justify-content: space-between;
+}
+
+.gap-0\.5{
+  gap: 0.125rem;
+}
+
+.gap-1{
+  gap: 0.25rem;
+}
+
+.gap-1\.5{
+  gap: 0.375rem;
+}
+
+.gap-10{
+  gap: 2.5rem;
+}
+
+.gap-2{
+  gap: 0.5rem;
+}
+
+.gap-2\.5{
+  gap: 0.625rem;
+}
+
+.gap-3{
+  gap: 0.75rem;
+}
+
+.gap-4{
+  gap: 1rem;
+}
+
+.gap-5{
+  gap: 1.25rem;
+}
+
+.gap-6{
+  gap: 1.5rem;
+}
+
+.gap-x-2{
+  -moz-column-gap: 0.5rem;
+       column-gap: 0.5rem;
+}
+
+.gap-x-3{
+  -moz-column-gap: 0.75rem;
+       column-gap: 0.75rem;
+}
+
+.gap-y-0\.5{
+  row-gap: 0.125rem;
+}
+
+.overflow-hidden{
+  overflow: hidden;
+}
+
+.overflow-x-auto{
+  overflow-x: auto;
+}
+
+.overflow-y-auto{
+  overflow-y: auto;
+}
+
+.truncate{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.whitespace-nowrap{
+  white-space: nowrap;
+}
+
+.rounded-2xl{
+  border-radius: 1rem;
+}
+
+.rounded-full{
+  border-radius: 9999px;
+}
+
+.rounded-lg{
+  border-radius: 0.5rem;
+}
+
+.rounded-xl{
+  border-radius: 0.75rem;
+}
+
+.border{
+  border-width: 1px;
+}
+
+.\!border-\[rgba\(232\2c 232\2c 232\2c \.18\)\]{
+  border-color: rgba(232,232,232,.18) !important;
+}
+
+.\!border-\[rgba\(255\2c 176\2c 46\2c \.6\)\]{
+  border-color: rgba(255,176,46,.6) !important;
+}
+
+.\!border-\[rgba\(255\2c 77\2c 77\2c \.6\)\]{
+  border-color: rgba(255,77,77,.6) !important;
+}
+
+.\!border-\[rgba\(52\2c 209\2c 123\2c \.5\)\]{
+  border-color: rgba(52,209,123,.5) !important;
+}
+
+.\!border-\[rgba\(52\2c 209\2c 123\2c \.6\)\]{
+  border-color: rgba(52,209,123,.6) !important;
+}
+
+.\!border-\[var\(--danger\)\]{
+  border-color: var(--danger) !important;
+}
+
+.\!border-\[var\(--primary\)\]{
+  border-color: var(--primary) !important;
+}
+
+.\!border-\[var\(--success\)\]{
+  border-color: var(--success) !important;
+}
+
+.\!border-\[var\(--warn\)\]{
+  border-color: var(--warn) !important;
+}
+
+.\!bg-\[rgba\(232\2c 232\2c 232\2c \.08\)\]{
+  background-color: rgba(232,232,232,.08) !important;
+}
+
+.\!bg-\[var\(--danger\)\]{
+  background-color: var(--danger) !important;
+}
+
+.\!p-2{
+  padding: 0.5rem !important;
+}
+
+.\!p-2\.5{
+  padding: 0.625rem !important;
+}
+
+.p-0{
+  padding: 0px;
+}
+
+.p-1{
+  padding: 0.25rem;
+}
+
+.p-2{
+  padding: 0.5rem;
+}
+
+.p-3{
+  padding: 0.75rem;
+}
+
+.p-3\.5{
+  padding: 0.875rem;
+}
+
+.p-4{
+  padding: 1rem;
+}
+
+.p-5{
+  padding: 1.25rem;
+}
+
+.p-6{
+  padding: 1.5rem;
+}
+
+.\!px-1{
+  padding-left: 0.25rem !important;
+  padding-right: 0.25rem !important;
+}
+
+.\!px-2\.5{
+  padding-left: 0.625rem !important;
+  padding-right: 0.625rem !important;
+}
+
+.\!px-3{
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+}
+
+.\!px-3\.5{
+  padding-left: 0.875rem !important;
+  padding-right: 0.875rem !important;
+}
+
+.\!px-4{
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+
+.\!py-1{
+  padding-top: 0.25rem !important;
+  padding-bottom: 0.25rem !important;
+}
+
+.\!py-1\.5{
+  padding-top: 0.375rem !important;
+  padding-bottom: 0.375rem !important;
+}
+
+.\!py-2{
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+
+.\!py-2\.5{
+  padding-top: 0.625rem !important;
+  padding-bottom: 0.625rem !important;
+}
+
+.\!py-3{
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+
+.px-1{
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+.px-2{
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.px-2\.5{
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+}
+
+.px-3{
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.px-4{
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.px-5{
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.py-0\.5{
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
+
+.py-1{
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.py-1\.5{
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+
+.py-10{
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.py-2{
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.py-2\.5{
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+
+.py-3{
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.py-5{
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.\!pl-9{
+  padding-left: 2.25rem !important;
+}
+
+.pb-1{
+  padding-bottom: 0.25rem;
+}
+
+.pb-16{
+  padding-bottom: 4rem;
+}
+
+.pb-2{
+  padding-bottom: 0.5rem;
+}
+
+.pb-3{
+  padding-bottom: 0.75rem;
+}
+
+.pb-4{
+  padding-bottom: 1rem;
+}
+
+.pb-8{
+  padding-bottom: 2rem;
+}
+
+.pr-1{
+  padding-right: 0.25rem;
+}
+
+.pt-2{
+  padding-top: 0.5rem;
+}
+
+.pt-3{
+  padding-top: 0.75rem;
+}
+
+.pt-4{
+  padding-top: 1rem;
+}
+
+.text-left{
+  text-align: left;
+}
+
+.text-center{
+  text-align: center;
+}
+
+.text-right{
+  text-align: right;
+}
+
+.\!text-\[12px\]{
+  font-size: 12px !important;
+}
+
+.\!text-\[13px\]{
+  font-size: 13px !important;
+}
+
+.\!text-\[14px\]{
+  font-size: 14px !important;
+}
+
+.\!text-\[15px\]{
+  font-size: 15px !important;
+}
+
+.\!text-sm{
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
+}
+
+.text-2xl{
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.text-3xl{
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+.text-4xl{
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+
+.text-\[10px\]{
+  font-size: 10px;
+}
+
+.text-\[11px\]{
+  font-size: 11px;
+}
+
+.text-\[12\.5px\]{
+  font-size: 12.5px;
+}
+
+.text-\[12px\]{
+  font-size: 12px;
+}
+
+.text-\[13px\]{
+  font-size: 13px;
+}
+
+.text-\[15px\]{
+  font-size: 15px;
+}
+
+.text-\[16px\]{
+  font-size: 16px;
+}
+
+.text-\[17px\]{
+  font-size: 17px;
+}
+
+.text-\[24px\]{
+  font-size: 24px;
+}
+
+.text-\[26px\]{
+  font-size: 26px;
+}
+
+.text-\[28px\]{
+  font-size: 28px;
+}
+
+.text-\[30px\]{
+  font-size: 30px;
+}
+
+.text-lg{
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.text-sm{
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.text-xl{
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.font-black{
+  font-weight: 900;
+}
+
+.font-bold{
+  font-weight: 700;
+}
+
+.font-medium{
+  font-weight: 500;
+}
+
+.font-semibold{
+  font-weight: 600;
+}
+
+.uppercase{
+  text-transform: uppercase;
+}
+
+.leading-none{
+  line-height: 1;
+}
+
+.leading-snug{
+  line-height: 1.375;
+}
+
+.leading-tight{
+  line-height: 1.25;
+}
+
+.tracking-wide{
+  letter-spacing: 0.025em;
+}
+
+.tracking-widest{
+  letter-spacing: 0.1em;
+}
+
+.\!text-\[\#E8E8E8\]{
+  --tw-text-opacity: 1 !important;
+  color: rgb(232 232 232 / var(--tw-text-opacity, 1)) !important;
+}
+
+.\!text-\[var\(--danger\)\]{
+  color: var(--danger) !important;
+}
+
+.\!text-\[var\(--primary\)\]{
+  color: var(--primary) !important;
+}
+
+.\!text-\[var\(--success\)\]{
+  color: var(--success) !important;
+}
+
+.\!text-\[var\(--warn\)\]{
+  color: var(--warn) !important;
+}
+
+.text-\[var\(--danger\)\]{
+  color: var(--danger);
+}
+
+.text-\[var\(--faint\)\]{
+  color: var(--faint);
+}
+
+.text-\[var\(--info\)\]{
+  color: var(--info);
+}
+
+.text-\[var\(--muted\)\]{
+  color: var(--muted);
+}
+
+.text-\[var\(--primary\)\]{
+  color: var(--primary);
+}
+
+.text-\[var\(--success\)\]{
+  color: var(--success);
+}
+
+.text-\[var\(--text\)\]{
+  color: var(--text);
+}
+
+.text-\[var\(--warn\)\]{
+  color: var(--warn);
+}
+
+.text-white{
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.underline{
+  text-decoration-line: underline;
+}
+
+.decoration-dotted{
+  text-decoration-style: dotted;
+}
+
+.underline-offset-4{
+  text-underline-offset: 4px;
+}
+
+.blur{
+  --tw-blur: blur(8px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
+.filter{
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
+.transition{
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --surface-3: #e9ecf0;
+  --border: #d6dce5;
+  --border-strong: #94a3b8;
+  --text: #0A0E14;
+  --muted: #3a4455;
+  --faint: #6b7a90;
+  /* Paleta Mach1 - logo adesivo */
+  --mach1-black: #0A0E14;
+  --mach1-green: #00D26A;
+  --mach1-yellow: #FFD600;
+  --mach1-blue: #2D4FFF;
+  --mach1-gray: #E8E8E8;
+  /* Primary = preto da logo para botões principais */
+  --primary: #0A0E14;
+  --primary-strong: #000000;
+  --primary-soft: rgba(10, 14, 20, 0.08);
+  --primary-contrast: #ffffff;
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.08);
+  /* Sucesso = verde vivo da logo */
+  --success: #00A651;
+  --success-soft: rgba(0, 210, 106, 0.12);
+  --success-vivid: #00D26A;
+  /* Alerta = amarelo da logo */
+  --warn: #8a6d00;
+  --warn-soft: rgba(255, 214, 0, 0.22);
+  --warn-vivid: #FFD600;
+  /* Info = azul da logo */
+  --info: #2D4FFF;
+  --info-soft: rgba(45, 79, 255, 0.10);
+  --shadow-sm: 0 1px 2px rgba(10,14,20,.06);
+  --shadow-md: 0 8px 20px rgba(10,14,20,.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+.field {
+  width: 100%;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 11px 13px;
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.field:focus {
+  border-color: var(--info);
+  box-shadow: 0 0 0 3px var(--info-soft), var(--shadow-sm);
+}
+
+.field::-moz-placeholder {
+  color: var(--faint);
+}
+
+.field::placeholder {
+  color: var(--faint);
+}
+
+input[type="date"].field {
+  color-scheme: light;
+}
+
+label.lbl {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 800;
+  border: 1.5px solid var(--primary-strong);
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 12px rgba(10,14,20,.18);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:hover {
+  background: #151c28;
+}
+
+.btn-success {
+  background: var(--mach1-green);
+  color: #0A0E14;
+  font-weight: 800;
+  border: 1.5px solid #00b85d;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,210,106,.28);
+  transition: all 0.15s ease;
+}
+
+.btn-success:hover {
+  background: #00b85d;
+}
+
+.btn-success:active {
+  transform: scale(0.98);
+}
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-ghost:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.btn-ghost:active {
+  transform: scale(0.98);
+}
+
+.btn-danger-ghost {
+  background: var(--surface);
+  color: var(--danger);
+  border: 1.5px solid rgba(220, 38, 38, 0.35);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 8px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+
+.tab-btn.active {
+  color: var(--mach1-black);
+  border-bottom-color: var(--mach1-green);
+  background: linear-gradient(to bottom, transparent, rgba(0,210,106,.10));
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+@keyframes pulse-warn {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(220, 38, 38, 0);
+  }
+}
+
+.overdue-glow {
+  animation: pulse-warn 2.2s ease-in-out infinite;
+  border-color: var(--danger) !important;
+}
+
+/* faixa tricolor da logo */
+
+.mach1-stripe {
+  display: flex;
+  height: 6px;
+  width: 100%;
+}
+
+.mach1-stripe-green {
+  background: var(--mach1-green);
+  flex: 6;
+}
+
+.mach1-stripe-yellow {
+  background: var(--mach1-yellow);
+  flex: 2;
+}
+
+.mach1-stripe-blue {
+  background: var(--mach1-blue);
+  flex: 2;
+}
+
+.mach1-stripe-vertical {
+  display: flex;
+  flex-direction: column;
+  width: 6px;
+  align-self: stretch;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+/* ---------- LOGO FIEL MACH1 ---------- */
+
+.mach1-logo-fiel {
+  background: #0A0E14;
+  border-radius: 14px;
+  padding: 12px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.mach1-logo-text {
+  font-family: 'Barlow Condensed', 'Barlow', sans-serif;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.mach1-logo-stripe {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* ---------- impressão - neutralizada: impressão agora ocorre em nova janela dedicada ---------- */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  html, body {
+    background: #fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  @page {
+    margin: 12mm;
+
+    size: A4;
+  }
+}
+
+.hover\:\!bg-\[rgba\(232\2c 232\2c 232\2c \.14\)\]:hover{
+  background-color: rgba(232,232,232,.14) !important;
+}
+
+.hover\:text-\[var\(--danger\)\]:hover{
+  color: var(--danger);
+}
+
+.disabled\:opacity-50:disabled{
+  opacity: 0.5;
+}
+
+@media (min-width: 640px){
+  .sm\:col-span-2{
+    grid-column: span 2 / span 2;
+  }
+
+  .sm\:inline{
+    display: inline;
+  }
+
+  .sm\:inline-flex{
+    display: inline-flex;
+  }
+
+  .sm\:grid-cols-2{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sm\:grid-cols-4{
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sm\:items-center{
+    align-items: center;
+  }
+
+  .sm\:p-3{
+    padding: 0.75rem;
+  }
+
+  .sm\:p-4{
+    padding: 1rem;
+  }
+
+  .sm\:p-5{
+    padding: 1.25rem;
+  }
+
+  .sm\:p-6{
+    padding: 1.5rem;
+  }
+
+  .sm\:px-4{
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .sm\:px-6{
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .sm\:text-\[11px\]{
+    font-size: 11px;
+  }
+
+  .sm\:text-\[30px\]{
+    font-size: 30px;
+  }
+}
+
+@media (min-width: 1024px){
+  .lg\:grid-cols-2{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MACH1 1.1 — Cabeçalho responsivo; backup fora do fluxo diário */
+.mach1-header-shell{width:100%;max-width:1600px;margin:0 auto;padding:18px clamp(16px,3vw,40px) 14px}
+.mach1-header-card{width:100%;min-width:0;display:flex;flex-direction:column;gap:12px;border:1px solid rgba(232,232,232,.15);border-radius:14px;padding:16px 20px;background:#0A0E14}
+.mach1-header-title{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.mach1-header-title .font-display{font-size:clamp(25px,2.3vw,36px);line-height:1.1;white-space:normal}
+.mach1-header-contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;color:#c2cbd8;font-size:13px;font-weight:600;line-height:1.5}
+.mach1-header-contact span{display:inline-block;max-width:100%;overflow-wrap:normal}
+.mach1-header-contact .contact-address{color:#e8e8e8}
+.mach1-header-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-top:12px}
+.mach1-header-bottom .badge{white-space:normal}
+.mach1-backup{position:relative;margin-left:auto;max-width:100%;font-size:13px;color:#c2cbd8}
+.mach1-backup summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;border:1px solid rgba(232,232,232,.18);border-radius:9px;padding:8px 12px;font-weight:600}
+.mach1-backup summary::-webkit-details-marker{display:none}
+.mach1-backup summary::after{content:'▾';margin-left:4px}
+.mach1-backup[open] summary::after{content:'▴'}
+.mach1-backup-panel{position:absolute;right:0;top:calc(100% + 8px);width:min(320px,calc(100vw - 36px));padding:14px;z-index:60;border:1px solid #3a4455;border-radius:12px;background:#151c28;box-shadow:0 8px 25px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:10px}
+.mach1-backup-panel button{width:100%;justify-content:center}
+.mach1-backup-panel p{font-size:12px;line-height:1.45;color:#c2cbd8}
+#root header .mach1-header-shell + div{width:100%}
+#root nav>div,#root main,#root footer{max-width:1600px}
+#sync{font-size:12px!important;padding:5px clamp(16px,3vw,40px)!important;overflow-wrap:anywhere;position:relative!important}
+@media (max-width:639px){
+ .mach1-header-shell{padding:12px 12px 10px}
+ .mach1-header-card{padding:12px;gap:9px}
+ .mach1-header-title{gap:7px 10px}
+ .mach1-header-contact{flex-direction:column;align-items:flex-start;gap:4px;font-size:12px}
+ .mach1-header-bottom{gap:8px;align-items:flex-start}
+ .mach1-backup{margin-left:0}
+ .mach1-backup-panel{right:auto;left:0}
+}
+
+
+/* Mach1 1.2 · Design system and theme */
+:root{--bg:#f2f5f8;--surface:#fff;--surface-2:#f4f7fa;--surface-3:#e8edf3;--border:#d9e0e9;--border-strong:#a6b3c3;--text:#152033;--muted:#475569;--faint:#64748b;--nav-bg:rgba(255,255,255,.97);--shadow-sm:0 2px 6px rgba(15,23,42,.045);--shadow-md:0 12px 32px rgba(15,23,42,.11);--safe-area-inset-top:0px;color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d131c;--surface:#151f2c;--surface-2:#1a2635;--surface-3:#233143;--border:#2e3d51;--border-strong:#52657d;--text:#edf3fb;--muted:#bac7d8;--faint:#a0b0c5;--primary:#dce7f5;--primary-strong:#dce7f5;--primary-soft:rgba(214,230,250,.09);--primary-contrast:#101a27;--danger:#ff8585;--danger-soft:rgba(255,100,100,.12);--success:#48e69b;--success-soft:rgba(0,210,106,.13);--warn:#ffd65b;--warn-soft:rgba(255,214,0,.13);--info:#96b0ff;--info-soft:rgba(100,140,255,.14);--nav-bg:rgba(21,31,44,.97);--shadow-sm:0 2px 9px rgba(0,0,0,.16);--shadow-md:0 12px 36px rgba(0,0,0,.35)}
+body{font-family:Barlow,system-ui,sans-serif;font-size:15px;line-height:1.55}
+#root main{padding-top:26px;min-height:55vh}
+.card{border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm)}
+.field{border:1px solid var(--border-strong);min-height:44px;border-radius:10px;box-shadow:none;background:var(--surface);color:var(--text)}
+.field:hover{border-color:var(--info)}
+.lbl{font-size:12px;letter-spacing:.055em;margin-bottom:7px;color:var(--muted)}
+.btn-primary,.btn-ghost,.btn-success{min-height:40px;box-shadow:none;transition:background .15s,border-color .15s,transform .1s}
+.btn-primary{background:var(--primary);border-color:var(--primary-strong);color:var(--primary-contrast)}
+:root[data-theme="dark"] .btn-primary:hover{background:#b9cbe1;color:#101a27}
+:root[data-theme="dark"] .btn-primary.\!bg-\[var\(--danger\)\]{color:#101a27}
+.btn-success{color:#0a0e14}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--info);outline-offset:3px}
+#root nav{background:var(--nav-bg)!important;box-shadow:var(--shadow-sm)}
+#root nav>div{gap:4px;padding-top:6px;padding-bottom:6px}
+.tab-btn{border:0;border-radius:9px;padding:11px 12px;font-size:15px;letter-spacing:.035em;min-height:46px}
+.tab-btn:hover{background:var(--surface-2);color:var(--text)}
+.tab-btn.active{color:var(--text);background:var(--success-soft);box-shadow:inset 0 -3px 0 var(--mach1-green)}
+.mach1-header-card{background:linear-gradient(110deg,#111a25,#0a0e14 75%);border-color:#2a3544;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.mach1-header-bottom{justify-content:flex-start;gap:10px}.mach1-header-bottom .mach1-backup{margin-left:0}
+.mach1-theme{margin-left:auto;display:flex;align-items:center;gap:3px;background:#17212e;border:1px solid #3b485b;border-radius:11px;padding:3px;flex-shrink:0}
+.mach1-theme button{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;color:#c6d0dd;font-size:13px;font-weight:700;white-space:nowrap;min-height:34px}
+.mach1-theme button[aria-pressed="true"]{background:#e6edf5;color:#0d1724;box-shadow:0 1px 4px #0003}
+.mach1-theme button:hover:not([aria-pressed="true"]){background:#283548}
+.mach1-theme svg,.mach1-date-trigger svg{width:17px;height:17px;flex:none}
+.mach1-date{position:relative;max-width:100%;display:grid;gap:8px}
+.mach1-date-trigger{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;background:var(--surface);border:1px solid var(--border-strong);border-radius:10px;color:var(--text);font-size:16px;font-weight:600;text-align:left;width:100%}
+.mach1-date-trigger:hover,.mach1-date-trigger[aria-expanded="true"]{border-color:var(--info);box-shadow:0 0 0 3px var(--info-soft)}
+.mach1-date-trigger svg{color:var(--info);width:20px;height:20px}.mach1-date-trigger small{margin-left:auto;color:var(--faint);font-size:12px;font-weight:500}
+.mach1-date-quick{display:flex;gap:6px;flex-wrap:wrap}.mach1-date-quick button{border:1px solid var(--border);background:var(--surface-2);color:var(--muted);border-radius:8px;padding:6px 11px;font-size:13px;font-weight:600;min-height:34px}.mach1-date-quick button:hover{border-color:var(--info);color:var(--text)}
+.mach1-calendar{width:min(100%,360px);padding:13px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-md);display:grid;gap:10px;z-index:15}
+.mach1-calendar-head{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:6px;align-items:center}.mach1-calendar-head>button{width:36px;height:38px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font-size:21px;color:var(--text)}
+.mach1-calendar-select{display:flex;gap:5px;min-width:0}.mach1-calendar-select select{min-width:0;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:8px 5px;color:var(--text);font-size:13px;font-weight:600}.mach1-calendar-select select:first-child{flex:1}.mach1-calendar-select select:last-child{width:72px}
+.mach1-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.mach1-calendar-grid .weekday{color:var(--faint);font-size:11px;font-weight:700;padding:3px 0}.mach1-calendar-grid button{min-height:36px;border-radius:8px;color:var(--text);font-size:14px;font-weight:600;border:1px solid transparent}.mach1-calendar-grid button:hover{background:var(--info-soft);border-color:var(--info)}.mach1-calendar-grid button.today{border-color:var(--success);color:var(--success)}.mach1-calendar-grid button[aria-pressed="true"]{background:#00b963;color:#08180f;border-color:#00b963;font-weight:800}
+.mach1-calendar-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--faint)}.mach1-calendar-footer button{font-weight:700;color:var(--info);padding:6px}
+.mach1-print-overlay{color-scheme:light;--text:#152033;--muted:#475569;--faint:#64748b;--surface:#fff;--surface-2:#f4f7fa;--surface-3:#e8edf3;--border:#d9e0e9;--border-strong:#a6b3c3;--primary:#0a0e14;--primary-strong:#0a0e14;--primary-contrast:#fff;--danger:#dc2626;--success:#00a651;--info:#2d4fff;color:var(--text)}
+@media(max-width:639px){#root main{padding:16px 12px 48px}.card{border-radius:13px}.mach1-theme{margin-left:0}.mach1-theme button{padding:6px 10px}.mach1-header-bottom{justify-content:flex-start}.tab-btn{min-height:43px;padding:10px 12px}.mach1-date-trigger small{display:none}.mach1-calendar{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{:root[data-theme="dark"]{color-scheme:light;--bg:#fff;--text:#152033;--surface:#fff;--surface-2:#f4f7fa;--surface-3:#e8edf3;--border:#d9e0e9;--muted:#475569;--faint:#64748b}.mach1-theme,.mach1-date-quick,.mach1-calendar{display:none!important}}

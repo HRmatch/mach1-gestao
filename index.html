@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0e14"><meta name="robots" content="noindex,nofollow">
+<title>Mach1 Gestão | Acesso</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/mach1.css">
+<link rel="stylesheet" href="./src/login.css">
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+<main id="gateway" class="gateway">
+  <section class="gateway-brand" aria-label="Mach1 Performance">
+    <div class="brand-lockup"><span class="brand-mark">M<span>1</span></span><div><strong>MACH1 PERFORMANCE</strong><small>OFICINA DE MOTOS · BRUSQUE, SC</small></div></div>
+    <div class="brand-stripe"><i></i><i></i><i></i></div>
+    <div class="brand-message"><div class="eyebrow">GESTÃO INTEGRADA</div><h1>A oficina,<br>em sintonia.</h1><p>Ordens de serviço, estoque e financeiro em um único ambiente.</p></div>
+    <div class="brand-bottom"><span>01 / GESTÃO</span><span>02 / CONTROLE</span><span>03 / PERFORMANCE</span></div>
+  </section>
+  <section class="gateway-form">
+    <button id="theme-toggle" type="button" class="theme-switch" aria-label="Alternar tema">◐ &nbsp; Alternar tema</button>
+    <div class="form-content">
+      <p class="eyebrow">ACESSO PRIVADO</p><h2 id="login-heading">Bem-vindo à Mach1.</h2><p class="intro">Entre com as credenciais fornecidas pelo administrador.</p>
+      <form id="login-form" aria-labelledby="login-heading">
+        <label for="email">E-mail</label><input type="email" id="email" autocomplete="username" required placeholder="seu@email.com" maxlength="254">
+        <label for="password">Senha</label><div class="password-wrap"><input type="password" id="password" autocomplete="current-password" required placeholder="Sua senha"><button id="show-password" type="button" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div>
+        <button id="login-button" type="submit" class="entry-button">Entrar no sistema <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="auth-message" role="status" aria-live="polite"></p>
+      <p class="help">Esqueceu sua senha? Solicite a redefinição ao administrador.</p>
+      <div class="private-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Acesso exclusivo para usuários autorizados.</div>
+    </div><footer class="gateway-footer">MACH1 GESTÃO <span>V2.0</span></footer>
+  </section>
+</main>
+<section id="workspace" hidden>
+  <div id="cloudbar" class="cloudbar"><span id="sync" role="status" aria-live="polite">Conectando…</span><div class="cloud-actions"><span id="current-user"></span><button id="retry-save" type="button" hidden>Repetir salvamento</button><button id="recover-data" type="button" hidden>Baixar alterações</button><button id="reload-data" type="button">Atualizar dados</button><button id="logout" type="button">Sair</button></div></div>
+  <div id="root"></div>
+</section>
+<noscript>Ative o JavaScript para acessar a Mach1.</noscript>
+<script type="module" src="/src/main.js"></script>
+</body></html>
