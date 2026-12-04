@@ -17,14 +17,14 @@ window.fetch=async (input,opts={})=>{
   const result=await window.mockRpc(path.split('/').pop(),JSON.parse(opts.body||'{}'),email);
   return new Response(JSON.stringify(result.error||result.data),{status:result.error?403:200,headers:{'Content-Type':'application/json'}});
 };
-const createClient=()=>({auth:{
+const createClient=(url,key,options)=>{if(options.auth.storageKey!=='mach1-auth-v2-test.supabase.co')throw Error('Unexpected auth namespace');options.auth.storage.setItem(options.auth.storageKey,'test');if(options.auth.storage.getItem(options.auth.storageKey)!=='test')throw Error('Storage failed');options.auth.storage.removeItem(options.auth.storageKey);return {auth:{
   async getSession(){return {data:{session:testStorage.get('session')||null}}},
   onAuthStateChange(cb){window.__auth=cb;return {data:{subscription:{unsubscribe(){}}}}},
   async signInWithPassword({email,password}){if(password!=='teste-123456'){return {error:{message:'bad'}}}; const session={user:{email,id:email},access_token:'test-token:'+email};testStorage.set('session',session);return{data:{session}}},
   async signOut(){testStorage.delete('session');window.__auth?.('SIGNED_OUT',null);return{error:null}}
-},async rpc(name,args){return window.mockRpc(name,args||{},testStorage.get('session')?.user?.email)}});
+},async rpc(name,args){return window.mockRpc(name,args||{},testStorage.get('session')?.user?.email)}};};
 '''
-main=(ROOT/'src/main.js').read_text().replace("import { createClient } from '@supabase/supabase-js';",mock).replace("import { makeSync, snapshot } from './sync.js';",(ROOT/'src/sync.js').read_text().replace('export ','')).replace('import.meta.env.VITE_SUPABASE_URL',"'https://test.supabase.co'").replace('import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY',"'sb_publishable_test'").replace("storage:window.sessionStorage","storage:null").replace("const asset=new URL('./assets/workshop.js',document.baseURI).href;",'').replace("await withDeadline(import(/* @vite-ignore */ asset),'Tempo limite ao carregar a interface.');",'')
+main=(ROOT/'src/main.js').read_text().replace("import { createClient } from '@supabase/supabase-js';",mock).replace("import { makeSync, snapshot } from './sync.js';",(ROOT/'src/sync.js').read_text().replace('export ','')).replace('import.meta.env.VITE_SUPABASE_URL',"'https://test.supabase.co'").replace('import.meta.env.VITE_MACH1_RELEASE',"'dev'").replace('import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY',"'sb_publishable_test'").replace("storage:window.sessionStorage","storage:null").replace("const asset=new URL('./assets/workshop.js?v='+encodeURIComponent(release),document.baseURI).href;",'').replace("await withDeadline(import(/* @vite-ignore */ asset),'Tempo limite ao carregar a interface.');",'')
 main=main.replace('notify:setCloud});','notify:setCloud,uuid:()=>`test-${Math.random()}`});')
 state={k:[] for k in ['orcamentos','produtos','lancamentos','fechamentos','despesasFixas']};revision=0
 
@@ -50,6 +50,8 @@ with sync_playwright() as p:
   page.add_script_tag(content=(ROOT/'public/assets/workshop.js').read_text(),type='module')
   page.wait_for_function('typeof window.mach1Start === "function"')
   page.add_script_tag(content=main,type='module')
+  page.wait_for_function("document.querySelector('.gateway-footer span').textContent.includes('dev')")
+  page.get_by_role('button',name='Reiniciar acesso').wait_for()
   page.wait_for_timeout(350);page.screenshot(path=str(ROOT/'docs/login-desktop.png'))
   def login(email,password):
       page.locator('#email').fill(email);page.locator('#password').fill(password);page.locator('#login-button').click()
