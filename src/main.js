@@ -3,7 +3,7 @@ import { makeSync, snapshot } from './sync.js';
 
 const $ = id => document.getElementById(id);
 const form=$('login-form'), password=$('password'), gateway=$('gateway'), workspace=$('workspace');
-let client, sync, activeUser=null, opening=false, generation=0, authBusy=false;
+let client, sync, activeUser=null, opening=false, generation=0, authBusy=false, sessionToken=null, sessionUser=null;
 const url=(import.meta.env.VITE_SUPABASE_URL||'').trim();
 const key=(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY||'').trim();
 function message(text='',error=false){$('auth-message').textContent=text;$('auth-message').dataset.error=String(error);}
@@ -21,18 +21,43 @@ $('theme-toggle').addEventListener('click',()=>{let t=document.documentElement.d
 $('show-password').addEventListener('click',()=>{let show=password.type==='password';password.type=show?'text':'password';$('show-password').textContent=show?'Ocultar':'Mostrar';$('show-password').setAttribute('aria-pressed',String(show));$('show-password').setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');});
 function setCloud({kind,message:msg,dirty,busy,canRetry}){ $('sync').textContent=msg;$('sync').dataset.kind=kind;$('recover-data').hidden=!dirty;$('retry-save').hidden=!canRetry;$('reload-data').disabled=busy;$('logout').disabled=busy; }
 function backup(){ if(!sync?.getData())return;const data={app:'mach1-gestao',versao:3,exportadoEm:new Date().toISOString(),...sync.getData()};const link=document.createElement('a');const blob=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));link.href=blob;link.download='mach1-recuperacao-'+new Date().toISOString().slice(0,10)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(blob),1000); }
-function hideWorkspace(){generation++;sync?.stop();sync=null;activeUser=null;window.mach1Stop?.();window.mach1Initial=undefined;window.mach1Queue=()=>{};workspace.hidden=true;gateway.hidden=false;document.title='Mach1 Gestão | Acesso';password.value='';}
-async function rpc(name,args){const {data,error}=await client.rpc(name,args);if(error)throw error;return data;}
+function hideWorkspace(){generation++;sessionToken=null;sessionUser=null;sync?.stop();sync=null;activeUser=null;window.mach1Stop?.();window.mach1Initial=undefined;window.mach1Queue=()=>{};workspace.hidden=true;gateway.hidden=false;document.title='Mach1 Gestão | Acesso';password.value='';}
+function rememberSession(session){
+  sessionToken=session?.access_token||null;sessionUser=session?.user?.id||null;
+}
+async function timedFetch(input, options={}){
+  const controller=new AbortController();
+  const upstream=options.signal;
+  const abort=()=>controller.abort();
+  if(upstream?.aborted)abort();else upstream?.addEventListener('abort',abort,{once:true});
+  const timer=setTimeout(abort,15000);
+  try{return await fetch(input,{...options,signal:controller.signal});}
+  finally{clearTimeout(timer);upstream?.removeEventListener('abort',abort);}
+}
+async function rpc(name,args,token=sessionToken){
+  if(!token)throw Object.assign(new Error('Sessão ausente. Entre novamente.'),{code:'SESSION_MISSING'});
+  const response=await timedFetch(url.replace(/\/$/,'')+'/rest/v1/rpc/'+name,{
+    method:'POST',headers:{apikey:key,Authorization:'Bearer '+token,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(args||{})
+  });
+  const data=await response.json();
+  if(!response.ok)throw Object.assign(new Error(data?.message||'Erro de comunicação com o banco.'),{code:data?.code,status:response.status});
+  return data;
+}
+function withDeadline(promise,label,ms=20000){
+  let timer;
+  return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Object.assign(new Error(label),{code:'TIMEOUT'})),ms);})]).finally(()=>clearTimeout(timer));
+}
 async function openWorkspace(session){
   if(!session?.user || opening || activeUser===session.user.id)return;
-  opening=true;const seq=++generation;formBusy(true);message('Verificando autorização e carregando dados…');
+  opening=true;rememberSession(session);const seq=++generation;formBusy(true);message('Verificando autorização e carregando dados…');
   try {
-    const result=await rpc('mach1_load');
+    const result=await withDeadline(rpc('mach1_load',{},session.access_token),'Tempo limite ao consultar o banco.');
     if(seq!==generation)return;
-    const data=snapshot(result.data);
+    const data=snapshot(result.data);message('Acesso autorizado. Carregando a interface…');
     // Load the existing React interface only after the database authorizes the user.
     const asset=new URL('./assets/workshop.js',document.baseURI).href;
-    await import(/* @vite-ignore */ asset);
+    await withDeadline(import(/* @vite-ignore */ asset),'Tempo limite ao carregar a interface.');
+    if(typeof window.mach1Start!=='function')throw Object.assign(new Error('Interface indisponível.'),{code:'INTERFACE'});
     if(seq!==generation)return;
     sync=makeSync({save:(expected,body,id)=>rpc('mach1_save',{p_expected:expected,p_data:body,p_request:id}),notify:setCloud});
     window.mach1Initial={email:session.user.email,revision:result.revision,data};
@@ -44,29 +69,36 @@ async function openWorkspace(session){
   } catch(e) {
     if(seq!==generation)return;
     hideWorkspace();
-    if(e?.code==='42501' || e?.code==='PGRST301') { await client.auth.signOut({scope:'local'}).catch(()=>{}); message('Acesso não autorizado. Entre com uma conta liberada pelo administrador.',true); }
-    else message('Não foi possível acessar o banco. Confira a conexão e a instalação do Supabase, e tente novamente.',true);
+    if(e?.code==='42501') { message('Acesso não autorizado. Entre com uma conta liberada pelo administrador.',true); }
+    else if(e?.status===401 || e?.code==='PGRST301'||e?.code==='SESSION_MISSING')message('Sessão inválida ou expirada. Entre novamente.',true);
+    else if(e?.code==='TIMEOUT'||e?.name==='AbortError')message('O carregamento excedeu o tempo limite. Tente novamente.',true);
+    else message('Não foi possível concluir o acesso. Recarregue a página e tente novamente.',true);
+    console.warn('Mach1: falha no carregamento',e?.code||e?.name||'UNKNOWN');
   } finally {opening=false;formBusy(false);}
 }
 async function init(){
   if(!validConfig()){message('Configuração pendente: defina a URL e a chave publicável do Supabase e faça uma nova publicação.',true);formBusy(true);return;}
-  client=createClient(url,key,{auth:{persistSession:true,storage:window.sessionStorage,autoRefreshToken:true,detectSessionInUrl:false}});
-  client.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{
-    if(event==='SIGNED_OUT'){if(sync?.dirty())backup();hideWorkspace();formBusy(false);}
-    else if(session && !authBusy && !activeUser)void openWorkspace(session);
-    else if(session && activeUser && activeUser!==session.user.id){if(sync?.dirty())backup();hideWorkspace();void openWorkspace(session);}
-  },0);});
-  const {data,error}=await client.auth.getSession();if(error)message('Entre novamente para continuar.',true);else if(data.session)await openWorkspace(data.session);
+  client=createClient(url,key,{global:{fetch:timedFetch},auth:{persistSession:true,storage:window.sessionStorage,autoRefreshToken:true,detectSessionInUrl:false}});
+  client.auth.onAuthStateChange((event,session)=>{
+    // Never initiate network calls inside the SDK's auth callback.
+    if(session && (!sessionUser||sessionUser===session.user.id))rememberSession(session);
+    if(event==='SIGNED_OUT'){setTimeout(()=>{if(sync?.dirty())backup();hideWorkspace();formBusy(false);},0);}
+    else if(session && activeUser && activeUser!==session.user.id){setTimeout(()=>{if(sync?.dirty())backup();hideWorkspace();void openWorkspace(session);},0);}
+  });
+  authBusy=true;formBusy(true);
+  try{const {data,error}=await withDeadline(client.auth.getSession(),'Tempo limite ao recuperar a sessão.');
+    if(error)message('Entre novamente para continuar.',true);else if(data.session)await openWorkspace(data.session);
+  }finally{authBusy=false;formBusy(false);}
 }
 form.addEventListener('submit',async event=>{
   event.preventDefault();if(!client||authBusy||opening)return;authBusy=true;formBusy(true);message('Autenticando…');
-  try {const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:password.value});password.value='';if(error||!data.session){message('Não foi possível entrar. Confira seu e-mail e senha ou tente novamente.',true);return;}await openWorkspace(data.session);}
+  try {const {data,error}=await withDeadline(client.auth.signInWithPassword({email:$('email').value.trim(),password:password.value}),'Tempo limite ao autenticar.');password.value='';if(error||!data.session){message('Não foi possível entrar. Confira seu e-mail e senha ou tente novamente.',true);return;}await openWorkspace(data.session);}
   catch{message('Não foi possível conectar. Verifique a internet e tente novamente.',true);}
   finally{authBusy=false;formBusy(false);}
 });
 $('retry-save').addEventListener('click',()=>sync?.retry());$('recover-data').addEventListener('click',backup);
 $('reload-data').addEventListener('click',()=>{if(sync?.dirty()&&!confirm('Há alterações não confirmadas. Baixe uma cópia antes de atualizar. Descartar alterações locais e atualizar?'))return;location.reload();});
-$('logout').addEventListener('click',async()=>{if(sync?.dirty()&&!confirm('Há alterações não confirmadas. Baixe uma cópia antes de sair. Sair mesmo assim?'))return;$('logout').disabled=true;try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;hideWorkspace();}catch{$('sync').textContent='Não foi possível encerrar a sessão. Tente novamente.';}finally{$('logout').disabled=false;}});
+$('logout').addEventListener('click',async()=>{if(sync?.dirty()&&!confirm('Há alterações não confirmadas. Baixe uma cópia antes de sair. Sair mesmo assim?'))return;$('logout').disabled=true;try{const {error}=await withDeadline(client.auth.signOut({scope:'local'}),'Tempo limite ao sair.');if(error)throw error;hideWorkspace();}catch{$('sync').textContent='Não foi possível encerrar a sessão. Tente novamente.';}finally{$('logout').disabled=false;}});
 window.addEventListener('beforeunload',e=>{if(sync?.dirty()){e.preventDefault();e.returnValue='';}});
 window.addEventListener('online',()=>sync?.retry());
 init().catch(()=>{message('Falha ao inicializar. Recarregue a página.',true);formBusy(false);});
