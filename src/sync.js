@@ -24,7 +24,7 @@ export function makeSync({save, notify = ()=>{}, uuid = ()=>crypto.randomUUID()}
       const result = await save(inFlight.expected,inFlight.data,inFlight.id);
       if(stopped) return;
       if(result?.conflict) {
-        failed={kind:'conflict'}; report('error','Conflito: outro usuário gravou antes. Baixe suas alterações e atualize os dados.');
+        failed={kind:'conflict'}; report('error','Conflito: outro usuário gravou antes. Gere uma cópia PDF dos dados locais antes de atualizar.');
         return;
       }
       if(result?.revision===undefined) throw new Error('Resposta inválida do servidor.');
@@ -32,8 +32,8 @@ export function makeSync({save, notify = ()=>{}, uuid = ()=>crypto.randomUUID()}
       report('ok','Salvo no Supabase · '+new Date().toLocaleTimeString('pt-BR'));
     } catch(error) {
       if(stopped) return;
-      failed={kind:'retry'}; report('error','Não foi possível confirmar o salvamento. Repita a operação ou baixe suas alterações.');
-    } finally { running=false; if(!stopped) { if(failed) report('error',failed.kind==='conflict'?'Conflito: baixe suas alterações antes de atualizar.':'Falha ao salvar. Repita ou baixe suas alterações.'); else if(dirty()) void pump(); else report('ok','Salvo no Supabase · '+new Date().toLocaleTimeString('pt-BR')); } }
+      failed={kind:'retry'}; report('error','Não foi possível confirmar o salvamento. Repita a operação ou gere uma cópia PDF dos dados locais.');
+    } finally { running=false; if(!stopped) { if(failed) report('error',failed.kind==='conflict'?'Conflito: gere uma cópia PDF dos dados locais antes de atualizar.':'Falha ao salvar. Repita ou gere uma cópia PDF dos dados locais.'); else if(dirty()) void pump(); else report('ok','Salvo no Supabase · '+new Date().toLocaleTimeString('pt-BR')); } }
   }
   function retry(){ if(failed?.kind==='retry'){failed=null;void pump();} }
   function stop(){stopped=true;}
