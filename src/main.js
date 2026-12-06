@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { makeSync, snapshot } from './sync.js';
+import { installPdfUI } from './pdf-ui.js';
 
 const $ = id => document.getElementById(id);
 const form=$('login-form'), password=$('password'), gateway=$('gateway'), workspace=$('workspace');
@@ -50,8 +51,9 @@ function validConfig(){
 $('theme-toggle').addEventListener('click',()=>{let t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('mach1-theme',t);}catch{}});
 $('show-password').addEventListener('click',()=>{let show=password.type==='password';password.type=show?'text':'password';$('show-password').textContent=show?'Ocultar':'Mostrar';$('show-password').setAttribute('aria-pressed',String(show));$('show-password').setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');});
 function setCloud({kind,message:msg,dirty,busy,canRetry}){ $('sync').textContent=msg;$('sync').dataset.kind=kind;$('recover-data').hidden=!dirty;$('retry-save').hidden=!canRetry;$('reload-data').disabled=busy;$('logout').disabled=busy; }
-function backup(){ if(!sync?.getData())return;const data={app:'mach1-gestao',versao:3,exportadoEm:new Date().toISOString(),...sync.getData()};const link=document.createElement('a');const blob=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));link.href=blob;link.download='mach1-recuperacao-'+new Date().toISOString().slice(0,10)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(blob),1000); }
-function hideWorkspace(){generation++;sessionToken=null;sessionUser=null;sync?.stop();sync=null;activeUser=null;window.mach1Stop?.();window.mach1Initial=undefined;window.mach1Queue=()=>{};workspace.hidden=true;gateway.hidden=false;document.title='Mach1 Gestão | Acesso';password.value='';}
+const pdfUI=installPdfUI({getData:()=>sync?.getData(),isDirty:()=>!!sync?.dirty()});
+function backup(){try{pdfUI.recovery();}catch{alert('Não foi possível gerar a cópia em PDF. Mantenha esta página aberta e tente salvar novamente.');}}
+function hideWorkspace(){pdfUI.close();generation++;sessionToken=null;sessionUser=null;sync?.stop();sync=null;activeUser=null;window.mach1Stop?.();window.mach1Initial=undefined;window.mach1Queue=()=>{};workspace.hidden=true;gateway.hidden=false;document.title='Mach1 Gestão | Acesso';password.value='';}
 function rememberSession(session){
   sessionToken=session?.access_token||null;sessionUser=session?.user?.id||null;
 }
@@ -123,13 +125,13 @@ async function init(){
 }
 form.addEventListener('submit',async event=>{
   event.preventDefault();if(!client||authBusy||opening)return;authBusy=true;formBusy(true);message('Autenticando…');
-  try {const {data,error}=await withDeadline(client.auth.signInWithPassword({email:$('email').value.trim(),password:password.value}),'Tempo limite ao autenticar.');password.value='';if(error||!data.session){message('Não foi possível entrar. Confira seu e-mail e senha ou tente novamente.',true);return;}await openWorkspace(data.session);}
+  try {const {data,error}=await withDeadline(client.auth.signInWithPassword({email:$('email').value.trim(),password:password.value}),'Tempo limite ao autenticar.');password.value='';if(error||!data.session){const unavailable=error?.status>=500||error?.status===0||error?.name==='AuthRetryableFetchError';message(unavailable?'Servidor temporariamente indisponível. Tente novamente.':error?.code==='invalid_credentials'?'E-mail ou senha não reconhecidos. Confira os dados.':'Não foi possível entrar. Confira a disponibilidade do serviço ou tente novamente.',true);return;}await openWorkspace(data.session);}
   catch(e){message(e?.code==='TIMEOUT'?'A autenticação demorou demais. Tente novamente ou use Reiniciar acesso.':'Não foi possível conectar. Verifique a internet e tente novamente.',true);}
   finally{authBusy=false;formBusy(false);}
 });
 $('retry-save').addEventListener('click',()=>sync?.retry());$('recover-data').addEventListener('click',backup);
-$('reload-data').addEventListener('click',()=>{if(sync?.dirty()&&!confirm('Há alterações não confirmadas. Baixe uma cópia antes de atualizar. Descartar alterações locais e atualizar?'))return;location.reload();});
-$('logout').addEventListener('click',async()=>{if(sync?.dirty()&&!confirm('Há alterações não confirmadas. Baixe uma cópia antes de sair. Sair mesmo assim?'))return;$('logout').disabled=true;try{const {error}=await withDeadline(client.auth.signOut({scope:'local'}),'Tempo limite ao sair.');if(error)throw error;hideWorkspace();}catch{$('sync').textContent='Não foi possível encerrar a sessão. Tente novamente.';}finally{$('logout').disabled=false;}});
+$('reload-data').addEventListener('click',()=>{if(sync?.dirty()&&!confirm('Há alterações ainda não salvas. Gere uma cópia PDF dos dados locais e tente salvar novamente. Atualizar agora descartará as alterações locais. Continuar?'))return;location.reload();});
+$('logout').addEventListener('click',async()=>{if(sync?.dirty()&&!confirm('Há alterações ainda não salvas. Gere uma cópia PDF dos dados locais e tente salvar novamente. Sair agora descartará as alterações locais. Continuar?'))return;$('logout').disabled=true;try{const {error}=await withDeadline(client.auth.signOut({scope:'local'}),'Tempo limite ao sair.');if(error)throw error;hideWorkspace();}catch{$('sync').textContent='Não foi possível encerrar a sessão. Tente novamente.';}finally{$('logout').disabled=false;}});
 window.addEventListener('beforeunload',e=>{if(sync?.dirty()){e.preventDefault();e.returnValue='';}});
 window.addEventListener('online',()=>sync?.retry());
 init().catch(()=>{message('Falha ao inicializar. Use Reiniciar acesso e entre novamente.',true);formBusy(false);});
